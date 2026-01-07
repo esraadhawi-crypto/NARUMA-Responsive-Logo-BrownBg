@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NARUMA Responsive Logo</title>
+
+    <!-- IMPORTANT: make sure this path is correct -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="logo-container">
+
+        <picture>
+            <source srcset="naruma-logo-xs.png" media="(max-width: 600px)">
+            <source srcset="naruma-logo-s.png" media="(max-width: 1000px)">
+            <source srcset="naruma-logo-l.png" media="(max-width: 1400px)">
+            <img 
+                src="naruma-logo-xl.png" 
+                alt="NARUMA Responsive Logo" 
+                class="responsive-logo"
+            >
+        </picture>
+
+        <h1>NARUMA Responsive Logo</h1>
+        <p>AD3 Group 7</p>
+
+        <div id="debug-info"></div>
+
+    </div>
+
+    <script>
+        function updateDebugInfo() {
+            const debugInfo = document.getElementById('debug-info');
+            const width = window.innerWidth;
+            let sizeName = '';
+
+            if (width <= 600) {
+                sizeName = 'XS (≤600px)';
+            } else if (width <= 1000) {
+                sizeName = 'S (≤1000px)';
+            } else if (width <= 1400) {
+                sizeName = 'L (≤1400px)';
+            } else {
+                sizeName = 'XL (>1400px)';
+            }
+
+            debugInfo.textContent = `Loaded: ${sizeName} | Window: ${width}px`;
+        }
+
+        window.addEventListener('load', updateDebugInfo);
+        window.addEventListener('resize', updateDebugInfo);
+    </script>
+
+</body>
+</html>
